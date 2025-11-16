@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Curriculum Vitae</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes introFade {
+            0% { opacity: 0; }
+            50% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        @keyframes introSlideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            50% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+        }
+
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: introFade 3s ease forwards;
+            pointer-events: none;
+        }
+
+        .intro-content {
+            text-align: center;
+            animation: introSlideUp 3s ease forwards;
+        }
+
+        .intro-name {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+        }
+
+        .intro-subtitle {
+            font-size: 1.3rem;
+            color: #666;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+
+        @keyframes typewriter {
+            from { width: 0; }
+            to { width: 100%; }
+        }
+
+        @keyframes blink {
+            0%, 100% { border-right-color: #667eea; }
+            50% { border-right-color: transparent; }
+        }
+
+        @keyframes drawLine {
+            from {
+                width: 0;
+            }
+            to {
+                width: 100%;
+            }
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            background: #ffffff;
+            color: #2c2c2c;
+            line-height: 1.7;
+            animation: fadeIn 0.8s ease 3s both;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 60px 50px;
+            background: #ffffff;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 3s forwards;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #667eea;
+            padding-bottom: 35px;
+            margin-bottom: 45px;
+            animation: slideUp 1s ease;
+            position: relative;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at center, rgba(102, 126, 234, 0.05) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .profile-image-container {
+            margin-bottom: 25px;
+            opacity: 0;
+            animation: fadeIn 1s ease 0.2s forwards;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            padding: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 40px rgba(102, 126, 234, 0.3);
+            transition: all 0.4s ease;
+        }
+
+        .profile-image:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 60px rgba(102, 126, 234, 0.5);
+        }
+
+        .profile-image-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .profile-placeholder {
+            font-size: 4rem;
+            color: #667eea;
+        }
+
+        .name {
+            font-size: 2.8rem;
+            font-weight: 400;
+            color: #1a1a1a;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            overflow: hidden;
+            white-space: nowrap;
+            border-right: 3px solid #1a1a1a;
+            width: fit-content;
+            margin-left: auto;
+            margin-right: auto;
+            animation: typewriter 2s steps(20) 0.5s forwards, blink 0.75s step-end infinite;
+        }
+
+        @keyframes removeTypingEffect {
+            to {
+                border-right: none;
+            }
+        }
+
+        .name {
+            animation: typewriter 2s steps(20) 0.5s forwards, 
+                       blink 0.75s step-end 2.5s 4, 
+                       removeTypingEffect 0s 5.5s forwards;
+        }
+
+        .title {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 25px;
+            font-weight: 400;
+            font-style: italic;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 5.5s forwards;
+        }
+
+        .contact-bar {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+            font-size: 0.95rem;
+            color: #666;
+            font-family: 'Arial', sans-serif;
+            opacity: 0;
+            animation: fadeIn 0.8s ease 6s forwards;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .separator {
+            color: #999;
+        }
+
+        .section {
+            margin-bottom: 45px;
+            opacity: 0;
+            animation: slideUp 0.8s ease forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 6.5s; }
+        .section:nth-child(3) { animation-delay: 7s; }
+        .section:nth-child(4) { animation-delay: 7.3s; }
+        .section:nth-child(5) { animation-delay: 7.6s; }
+        .section:nth-child(6) { animation-delay: 7.9s; }
+        .section:nth-child(7) { animation-delay: 8.2s; }
+        .section:nth-child(8) { animation-delay: 8.5s; }
+        .section:nth-child(9) { animation-delay: 8.8s; }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 400;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.3);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            animation: drawLine 0.8s ease forwards;
+        }
+
+        .cv-entry {
+            margin-bottom: 28px;
+            transition: all 0.3s ease;
+        }
+
+        .cv-entry:hover {
+            transform: translateX(5px);
+        }
+
+        .entry-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 6px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .entry-title {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #1a1a1a;
+        }
+
+        .entry-date {
+            color: #764ba2;
+            font-weight: 400;
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+
+        .entry-subtitle {
+            color: #666;
+            margin-bottom: 8px;
+            font-size: 1rem;
+        }
+
+        .entry-description {
+            color: #2c2c2c;
+            line-height: 1.8;
+            text-align: justify;
+        }
+
+        .entry-list {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .entry-list li {
+            color: #2c2c2c;
+            padding-left: 18px;
+            position: relative;
+            margin-bottom: 7px;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .entry-list li::before {
+            content: '▹';
+            position: absolute;
+            left: 0;
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 15px;
+        }
+
+        .skill-category {
+            border-left: 2px solid #667eea;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-left-color: #f093fb;
+            transform: translateX(8px);
+        }
+
+        .skill-category-title {
+            color: #1a1a1a;
+            font-weight: 600;
+            margin-bottom: 10px;
+            font-size: 1.05rem;
+        }
+
+        .skill-list {
+            color: #2c2c2c;
+            font-size: 0.95rem;
+            line-height: 1.9;
+        }
+
+        .profile-text {
+            color: #2c2c2c;
+            font-size: 1rem;
+            line-height: 1.8;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 35px;
+            margin-top: 15px;
+        }
+
+        .reference-card {
+            border-left: 2px solid #764ba2;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .reference-card:hover {
+            border-left-color: #f093fb;
+            transform: translateX(8px);
+        }
+
+        .reference-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 6px;
+        }
+
+        .reference-position {
+            color: #764ba2;
+            font-style: italic;
+            margin-bottom: 8px;
+        }
+
+        .reference-detail {
+            color: #2c2c2c;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .achievements-grid {
+            display: grid;
+            gap: 22px;
+            margin-top: 15px;
+        }
+
+        .achievement-item {
+            border-left: 2px solid #667eea;
+            padding-left: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .achievement-item:hover {
+            border-left-color: #f093fb;
+            transform: translateX(8px);
+        }
+
+        .achievement-title {
+            color: #1a1a1a;
+            font-weight: 600;
+            font-size: 1.05rem;
+            margin-bottom: 6px;
+        }
+
+        .achievement-description {
+            color: #2c2c2c;
+            line-height: 1.7;
+            text-align: justify;
+        }
+
+        .qualifications-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        .qualifications-table th,
+        .qualifications-table td {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .qualifications-table th {
+            background: rgba(102, 126, 234, 0.08);
+            font-weight: 600;
+            color: #1a1a1a;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            letter-spacing: 0.5px;
+        }
+
+        .qualifications-table td {
+            color: #2c2c2c;
+        }
+
+        .qualifications-table tr {
+            transition: all 0.3s ease;
+        }
+
+        .qualifications-table tr:hover {
+            background: rgba(102, 126, 234, 0.03);
+            transform: translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 40px 25px;
+            }
+
+            .name {
+                font-size: 2rem;
+            }
+
+            .contact-bar {
+                flex-direction: column;
+                gap: 12px;
+                align-items: center;
+            }
+
+            .separator {
+                display: none;
+            }
+
+            .entry-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .qualifications-table {
+                font-size: 0.85rem;
+            }
+
+            .qualifications-table th,
+            .qualifications-table td {
+                padding: 8px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: #2c2c2c;
+            }
+            
+            .container {
+                padding: 30px;
+                max-width: 100%;
+                background: white;
+            }
+
+            .section {
+                page-break-inside: avoid;
+            }
+
+            .name {
+                -webkit-text-fill-color: #667eea;
+            }
+
+            .section-title {
+                -webkit-text-fill-color: #667eea;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="intro-overlay">
+        <div class="intro-content">
+            <div class="intro-name">YOUR NAME</div>
+            <div class="intro-subtitle">Portfolio Loading...</div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="profile-image-container">
+                <div class="profile-image">
+                    <div class="profile-image-inner">
+                        <div class="profile-placeholder">👤</div>
+                        <!-- Replace the emoji with: <img src="your-image-url.jpg" alt="Profile" style="width: 100%; height: 100%; object-fit: cover;"> -->
+                    </div>
+                </div>
+            </div>
+            <h1 class="name">YOUR FULL NAME</h1>
+            <div class="title">Year 11 Student</div>
+            <div class="contact-bar">
+                <div class="contact-item">your.email@example.com</div>
+                <span class="separator">|</span>
+                <div class="contact-item">07XXX XXX XXX</div>
+                <span class="separator">|</span>
+                <div class="contact-item">City, United Kingdom</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Personal Statement</h2>
+            <p class="profile-text">
+                Academically driven Year 11 student with a passion for technology and innovation. Demonstrated proficiency in programming languages and web development, complemented by strong analytical and problem-solving capabilities. Actively engaged in both academic pursuits and practical application of technical skills through personal projects and collaborative initiatives.
+            </p>
+            <p class="profile-text">
+                Recognised for intellectual curiosity and self-directed learning approach. Committed to leveraging technical expertise and academic foundation to pursue advanced studies in computer science and related fields. Seeking opportunities to contribute to challenging sixth form environment whilst continuing to develop professional competencies.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">Secondary Education - GCSE Programme</div>
+                    <div class="entry-date">September 2020 – Present</div>
+                </div>
+                <div class="entry-subtitle">[Your School Name], City, United Kingdom</div>
+                <div class="entry-description" style="margin-bottom: 15px;">
+                    Currently completing Year 11 studies with predicted grades demonstrating strong academic performance across core and specialist subjects. Expected examination period: May-June 2025.
+                </div>
+                
+                <table class="qualifications-table">
+                    <thead>
+                        <tr>
+                            <th>Subject</th>
+                            <th>Examination Board</th>
+                            <th>Predicted Grade</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Mathematics</td>
+                            <td>Edexcel / AQA / OCR</td>
+                            <td>8-9</td>
+                        </tr>
+                        <tr>
+                            <td>English Language</td>
+                            <td>AQA / Edexcel</td>
+                            <td>7-9</td>
+                        </tr>
+                        <tr>
+                            <td>English Literature</td>
+                            <td>AQA / Edexcel</td>
+                            <td>7-9</td>
+                        </tr>
+                        <tr>
+                            <td>Combined Science</td>
+                            <td>AQA / Edexcel</td>
+                            <td>7-8 (Double Award)</td>
+                        </tr>
+                        <tr>
+                            <td>Computer Science</td>
+                            <td>OCR / AQA</td>
+                            <td>8-9</td>
+                        </tr>
+                        <tr>
+                            <td>[Additional Subject]</td>
+                            <td>[Exam Board]</td>
+                            <td>[Grade]</td>
+                        </tr>
+                        <tr>
+                            <td>[Additional Subject]</td>
+                            <td>[Exam Board]</td>
+                            <td>[Grade]</td>
+                        </tr>
+                        <tr>
+                            <td>[Additional Subject]</td>
+                            <td>[Exam Board]</td>
+                            <td>[Grade]</td>
+                        </tr>
+                        <tr>
+                            <td>[Additional Subject]</td>
+                            <td>[Exam Board]</td>
+                            <td>[Grade]</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">Key Stage 3 Achievement</div>
+                    <div class="entry-date">September 2017 – July 2020</div>
+                </div>
+                <div class="entry-subtitle">[Your School Name], City, United Kingdom</div>
+                <div class="entry-description">
+                    Successfully completed Key Stage 3 curriculum with strong attainment across all subjects, establishing solid foundation for GCSE studies.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Technical Projects & Portfolio</h2>
+            
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">[Project Name - e.g., Personal Portfolio Website]</div>
+                    <div class="entry-date">[Month Year] – Present</div>
+                </div>
+                <div class="entry-subtitle">Independent Development Project</div>
+                <ul class="entry-list">
+                    <li>Designed and developed responsive website using HTML5, CSS3, and JavaScript</li>
+                    <li>Implemented modern UI/UX principles including dark mode toggle and smooth animations</li>
+                    <li>Deployed via GitHub Pages, demonstrating version control proficiency</li>
+                    <li>Technologies: HTML, CSS, JavaScript, Git</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">[Project Name - e.g., Python Automation Tool]</div>
+                    <div class="entry-date">[Month Year]</div>
+                </div>
+                <div class="entry-subtitle">Programming Challenge</div>
+                <ul class="entry-list">
+                    <li>Created Python script to automate [specific task], improving efficiency by [X%]</li>
+                    <li>Utilized object-oriented programming principles and external libraries</li>
+                    <li>Documented codebase with comprehensive comments and README</li>
+                    <li>Technologies: Python, pandas/requests/other relevant libraries</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">[Project Name - e.g., Discord Bot / Game]</div>
+                    <div class="entry-date">[Month Year]</div>
+                </div>
+                <div class="entry-subtitle">Collaborative Development</div>
+                <ul class="entry-list">
+                    <li>Developed [description] featuring [key features]</li>
+                    <li>Integrated API functionality and database management</li>
+                    <li>Collaborated with peers using Git for version control</li>
+                    <li>Technologies: [Python/JavaScript/other], APIs, SQLite/Firebase</li>
+                </ul>
+            </div>
+        </div>
+            
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">[Volunteer Role/Position]</div>
+                    <div class="entry-date">[Month Year] – [Month Year / Present]</div>
+                </div>
+                <div class="entry-subtitle">[Organisation Name], City, United Kingdom</div>
+                <ul class="entry-list">
+                    <li>Contributed approximately [X] hours of voluntary service supporting [specific activities or programmes]</li>
+                    <li>Demonstrated initiative and responsibility through [specific task or achievement]</li>
+                    <li>Developed interpersonal communication skills whilst engaging with diverse stakeholders including [relevant groups]</li>
+                    <li>Collaborated effectively within team environment to achieve [specific outcome or objective]</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">Community Service Programme</div>
+                    <div class="entry-date">[Month Year] – [Month Year]</div>
+                </div>
+                <div class="entry-subtitle">[Organisation/School Initiative], City, United Kingdom</div>
+                <ul class="entry-list">
+                    <li>Participated in structured community service programme focused on [specific cause or area]</li>
+                    <li>Assisted with [specific activities], demonstrating reliability and organisational capabilities</li>
+                    <li>Gained valuable insight into [relevant sector/field] and developed understanding of community needs</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">School Peer Mentoring Programme</div>
+                    <div class="entry-date">[Month Year] – Present</div>
+                </div>
+                <div class="entry-subtitle">[Your School Name], City, United Kingdom</div>
+                <ul class="entry-list">
+                    <li>Provide academic and pastoral support to younger students through structured mentoring programme</li>
+                    <li>Facilitate positive learning environment and assist with transition challenges</li>
+                    <li>Exemplify leadership, patience, and effective communication in mentoring capacity</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Academic Achievements</h2>
+            
+            <div class="achievements-grid">
+                <div class="achievement-item">
+                    <div class="achievement-title">Academic Excellence Recognition</div>
+                    <div class="achievement-description">
+                        Awarded school commendation for sustained academic performance across all subjects, achieving consistent grades within the top quartile of year group throughout Key Stage 4.
+                    </div>
+                </div>
+
+                <div class="achievement-item">
+                    <div class="achievement-title">Coding Competition Achievement</div>
+                    <div class="achievement-description">
+                        Participated in [name of competition - e.g., UK Bebras, Perse Coding Team Challenge], achieving [position/award]. Demonstrated advanced algorithmic thinking and problem-solving under timed conditions.
+                    </div>
+                </div>
+
+                <div class="achievement-item">
+                    <div class="achievement-title">GitHub Portfolio Development</div>
+                    <div class="achievement-description">
+                        Established active GitHub profile showcasing [X+] repositories including personal projects, coursework, and collaborative contributions. Maintains consistent commit history demonstrating ongoing technical development.
+                    </div>
+                </div>
+
+                <div class="achievement-item">
+                    <div class="achievement-title">Extended Project Qualification / Independent Research</div>
+                    <div class="achievement-description">
+                        Independently researched and produced comprehensive dissertation on [topic], demonstrating advanced research methodology, critical analysis, and academic writing proficiency.
+                    </div>
+                </div>
+
+                <div class="achievement-item">
+                    <div class="achievement-title">Departmental Commendation</div>
+                    <div class="achievement-description">
+                        Received formal recognition from [subject] department for exceptional contribution to classroom discourse and demonstration of intellectual engagement beyond curriculum requirements.
+                    </div>
+                </div>
+
+                <div class="achievement-item">
+                    <div class="achievement-title">Perfect Attendance Record</div>
+                    <div class="achievement-description">
+                        Maintained 100% attendance throughout academic year [year], demonstrating exceptional commitment, punctuality, and professional conduct.
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Leadership & Extracurricular Engagement</h2>
+            
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">[Leadership Position - e.g., School Prefect, Student Council Representative]</div>
+                    <div class="entry-date">[Year] – Present</div>
+                </div>
+                <ul class="entry-list">
+                    <li>Elected to represent student body interests through democratic selection process</li>
+                    <li>Discharge responsibilities including [specific duties such as maintaining discipline, organising events, liaising with staff]</li>
+                    <li>Demonstrate leadership, diplomacy, and organisational competence in high-responsibility position</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">Computer Science Society / Coding Club</div>
+                    <div class="entry-date">[Year] – Present</div>
+                </div>
+                <ul class="entry-list">
+                    <li>Active member of school computing society, participating in weekly coding challenges and workshops</li>
+                    <li>Collaborated on group projects including [specific project or hackathon]</li>
+                    <li>Assisted in teaching programming fundamentals to younger students</li>
+                    <li>Engaged with industry speakers and attended technical presentations</li>
+                </ul>
+            </div>
+
+            <div class="cv-entry">
+                <div class="entry-header">
+                    <div class="entry-title">[Sport/Arts Activity]</div>
+                    <div class="entry-date">[Year] – Present</div>
+                </div>
+                <ul class="entry-list">
+                    <li>Represent school in [sport/arts discipline] at [level of competition]</li>
+                    <li>Achieved [specific accomplishment, grade, or recognition]</li>
+                    <li>Cultivated discipline, perseverance, and collaborative working through regular training and performance</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Skills & Competencies</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-category-title">Programming Languages</div>
+                    <div class="skill-list">
+                        Python (Intermediate)<br>
+                        JavaScript (Intermediate)<br>
+                        HTML5 & CSS3 (Advanced)<br>
+                        SQL (Basic)<br>
+                        Java/C++ (Basic)<br>
+                        Git & Version Control
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Technical Frameworks</div>
+                    <div class="skill-list">
+                        React.js (Learning)<br>
+                        Node.js (Basic)<br>
+                        Bootstrap/Tailwind CSS<br>
+                        Flask/Django (Exposure)<br>
+                        GitHub & Deployment<br>
+                        VS Code & IDEs
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Academic Competencies</div>
+                    <div class="skill-list">
+                        Advanced research and analytical skills<br>
+                        Critical evaluation of sources<br>
+                        Academic writing and essay composition<br>
+                        Mathematical problem-solving<br>
+                        Scientific methodology<br>
+                        Synthesis of complex information
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Interpersonal Skills</div>
+                    <div class="skill-list">
+                        Articulate verbal communication<br>
+                        Collaborative teamwork<br>
+                        Leadership and delegation<br>
+                        Active listening<br>
+                        Conflict resolution<br>
+                        Cross-cultural awareness
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <div class="skill-category-title">Professional Attributes</div>
+                    <div class="skill-list">
+                        Strategic time management<br>
+                        Self-motivated learning<br>
+                        Organisational capabilities<br>
+                        Attention to detail<br>
+                        Adaptability and resilience<br>
+                        Professional conduct and reliability
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">Interests & Continuous Learning</h2>
+            <p class="profile-text">
+                Passionate about emerging technologies and their societal applications, particularly in areas of artificial intelligence, machine learning, and web development. Actively pursue self-directed learning through platforms including freeCodeCamp, Codecademy, and YouTube technical channels. Regular engagement with technology discourse through tech podcasts, developer blogs, and GitHub trending repositories.
+            </p>
+            <p class="profile-text">
+                Beyond programming, maintain interest in [additional interest such as digital photography, music production, gaming, creative writing] which provides creative balance and develops complementary skills. Active participant in online developer communities including Stack Overflow and Reddit's programming subreddits, contributing solutions and learning from experienced developers.
+            </p>
+        </div>
+
+        <div class="section">
+            <h2 class="section-title">References</h2>
+            
+            <div class="reference-grid">
+                <div class="reference-card">
+                    <div class="reference-name">[Title] [Teacher Surname]</div>
+                    <div class="reference-position">[Subject] Teacher & [Additional Role if applicable]</div>
+                    <div class="reference-detail">
+                        [Your School Name]<br>
+                        [School Address Line 1]<br>
+                        [City, Postcode]<br>
+                        <br>
+                        Telephone: [School Number]<br>
+                        Email: [teacher.surname@school.ac.uk]<br>
+                        <br>
+                        <em>Available upon request</em>
+                    </div>
+                </div>
+
+                <div class="reference-card">
+                    <div class="reference-name">[Title] [Tutor Surname]</div>
+                    <div class="reference-position">Form Tutor / Head of Year [X]</div>
+                    <div class="reference-detail">
+                        [Your School Name]<br>
+                        [School Address Line 1]<br>
+                        [City, Postcode]<br>
+                        <br>
+                        Telephone: [School Number]<br>
+                        Email: [tutor.surname@school.ac.uk]<br>
+                        <br>
+                        <em>Available upon request</em>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
